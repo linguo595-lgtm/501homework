@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_11152bc0a46008774607ba5339a2900f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; 
+     bottom: 50px; left: 50px; width: 250px; height: 160px; 
+     background-color: white; border:2px solid grey; z-index:9999; 
+     font-size:14px; padding: 10px">
+     <p><strong>文化区域图例</strong></p>
+     <p><i class="fa fa-square" style="color:#FF6B6B"></i> 裴李岗文化核心区</p>
+     <p><i class="fa fa-square" style="color:#FFA5A5"></i> 裴李岗文化扩展区</p>
+     <p><i class="fa fa-square" style="color:#4ECDC4"></i> 庙底沟文化核心区</p>
+     <p><i class="fa fa-square" style="color:#9B59B6"></i> 文化交汇区域</p>
+     <p><small>鼠标悬停查看详细信息</small></p>
+</div>
+    
+<div style="position: fixed; 
+     top: 50px; right: 50px; width: 200px; height: 120px; 
+     background-color: white; border:2px solid grey; z-index:9999; 
+     font-size:14px; padding: 10px">
+     <p><strong>文化时间轴</strong></p>
+     <p>裴李岗文化: 约7000-5000 BC</p>
+     <p>庙底沟文化: 约4000-3000 BC</p>
+     <p><small>时间有重叠，存在文化传承</small></p>
+</div>
+    
+<h3 align="center" style="font-size:20px"><b>裴李岗与庙底沟文化分布交互地图</b></h3>
+    
+            <div class="folium-map" id="map_11152bc0a46008774607ba5339a2900f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_11152bc0a46008774607ba5339a2900f = L.map(
+                "map_11152bc0a46008774607ba5339a2900f",
+                {
+                    center: [34.5, 113.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4c059eedeeeaf3a710cd0525184f607d = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4c059eedeeeaf3a710cd0525184f607d.addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+            var polygon_0b4441348366d58fe77766ad1204ad93 = L.polygon(
+                [[33.5, 112.5], [34.0, 113.0], [34.5, 112.8], [34.2, 112.0]],
+                {"bubblingMouseEvents": true, "color": "#FF6B6B", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF6B6B", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+        var popup_73af098fafd0d2c3fb312c3b4ea12e5d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a2f87b21bb2c241dc8cc9edaedd4ccbc = $(`<div id="html_a2f87b21bb2c241dc8cc9edaedd4ccbc" style="width: 100.0%; height: 100.0%;"><b>裴李岗文化核心区</b><br><br>裴李岗文化（约公元前7000-5000年）<br>新石器时代早期文化<br>主要特征：磨制石器、陶器、定居农业<br><br><i>发展序列：裴李岗文化 → 仰韶文化早期</i></div>`)[0];
+                popup_73af098fafd0d2c3fb312c3b4ea12e5d.setContent(html_a2f87b21bb2c241dc8cc9edaedd4ccbc);
+            
+        
+
+        polygon_0b4441348366d58fe77766ad1204ad93.bindPopup(popup_73af098fafd0d2c3fb312c3b4ea12e5d)
+        ;
+
+        
+    
+    
+            polygon_0b4441348366d58fe77766ad1204ad93.bindTooltip(
+                `<div>
+                     点击查看裴李岗文化核心区详细信息
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_3c97bc60e9d8bc7ee7c17ca54b4b23fa = L.polygon(
+                [[34.0, 110.5], [34.8, 111.5], [35.2, 110.8], [34.5, 109.8]],
+                {"bubblingMouseEvents": true, "color": "#4ECDC4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4ECDC4", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+        var popup_7e4cbd4dc93def5b15bee1c0a689506e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_92bc43215bcef10f93a35e8193760647 = $(`<div id="html_92bc43215bcef10f93a35e8193760647" style="width: 100.0%; height: 100.0%;"><b>庙底沟文化核心区</b><br><br>庙底沟文化（约公元前4000-3000年）<br>仰韶文化中期<br>主要特征：彩陶、农业村落<br><br><i>发展序列：仰韶文化早期 → 庙底沟文化</i></div>`)[0];
+                popup_7e4cbd4dc93def5b15bee1c0a689506e.setContent(html_92bc43215bcef10f93a35e8193760647);
+            
+        
+
+        polygon_3c97bc60e9d8bc7ee7c17ca54b4b23fa.bindPopup(popup_7e4cbd4dc93def5b15bee1c0a689506e)
+        ;
+
+        
+    
+    
+            polygon_3c97bc60e9d8bc7ee7c17ca54b4b23fa.bindTooltip(
+                `<div>
+                     点击查看庙底沟文化核心区详细信息
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_3dea14c77c3a5a87a3149dc7ab8fb23a = L.polygon(
+                [[34.2, 112.0], [34.8, 112.5], [35.0, 111.8], [34.5, 111.2]],
+                {"bubblingMouseEvents": true, "color": "#9B59B6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9B59B6", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+        var popup_da3637117684996165ab3e79ab4b12f0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0cde3f5c34ccc1ac3164bb7a0a637c52 = $(`<div id="html_0cde3f5c34ccc1ac3164bb7a0a637c52" style="width: 100.0%; height: 100.0%;"><b>文化交汇区</b><br><br>文化交汇区域<br>同时受到裴李岗和庙底沟文化影响<br>表现出文化融合特征<br><br><i>文化影响：裴李岗文化传统 + 庙底沟文化影响</i></div>`)[0];
+                popup_da3637117684996165ab3e79ab4b12f0.setContent(html_0cde3f5c34ccc1ac3164bb7a0a637c52);
+            
+        
+
+        polygon_3dea14c77c3a5a87a3149dc7ab8fb23a.bindPopup(popup_da3637117684996165ab3e79ab4b12f0)
+        ;
+
+        
+    
+    
+            polygon_3dea14c77c3a5a87a3149dc7ab8fb23a.bindTooltip(
+                `<div>
+                     点击查看文化交汇区详细信息
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_b9de1105e8c1352d23a020b009b0809f = L.polygon(
+                [[33.0, 113.5], [33.8, 114.0], [34.0, 113.2], [33.3, 112.8]],
+                {"bubblingMouseEvents": true, "color": "#FFA5A5", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FFA5A5", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+        var popup_c9a3bb186b02d13af1804d31c157a00e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_db614e367da93a12ef2a6e4b4814bef9 = $(`<div id="html_db614e367da93a12ef2a6e4b4814bef9" style="width: 100.0%; height: 100.0%;"><b>裴李岗文化扩展区</b><br><br>裴李岗文化扩展区域<br>文化影响的边缘地带<br><br><i>发展序列：裴李岗文化 → 地方性文化演变</i></div>`)[0];
+                popup_c9a3bb186b02d13af1804d31c157a00e.setContent(html_db614e367da93a12ef2a6e4b4814bef9);
+            
+        
+
+        polygon_b9de1105e8c1352d23a020b009b0809f.bindPopup(popup_c9a3bb186b02d13af1804d31c157a00e)
+        ;
+
+        
+    
+    
+            polygon_b9de1105e8c1352d23a020b009b0809f.bindTooltip(
+                `<div>
+                     点击查看裴李岗文化扩展区详细信息
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_19021ae1edebd4226858f5c8fb35d1d2 = L.marker(
+                [34.4, 113.7],
+                {
+}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+            var icon_3bfc7e82b94cef08c9901da7514612dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_44081b522aaa7ac835a18a5b56a5c674 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f652ab5f395530a149cfeb668f9bbac5 = $(`<div id="html_f652ab5f395530a149cfeb668f9bbac5" style="width: 100.0%; height: 100.0%;"><b>裴李岗遗址</b><br>裴李岗文化命名遗址，发现大量房址、墓葬和陶器</div>`)[0];
+                popup_44081b522aaa7ac835a18a5b56a5c674.setContent(html_f652ab5f395530a149cfeb668f9bbac5);
+            
+        
+
+        marker_19021ae1edebd4226858f5c8fb35d1d2.bindPopup(popup_44081b522aaa7ac835a18a5b56a5c674)
+        ;
+
+        
+    
+    
+            marker_19021ae1edebd4226858f5c8fb35d1d2.bindTooltip(
+                `<div>
+                     裴李岗遗址
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_19021ae1edebd4226858f5c8fb35d1d2.setIcon(icon_3bfc7e82b94cef08c9901da7514612dd);
+            
+    
+            var marker_0be64ece1fb13ba9f0a446c25ae50389 = L.marker(
+                [34.8, 111.2],
+                {
+}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+            var icon_1c3b149bf2d3e8d5f3f060d3c582a929 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c4497e79a31c4b592a74508e45ccaded = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_028a95ddbac59cfd0495ffeedc9c94bb = $(`<div id="html_028a95ddbac59cfd0495ffeedc9c94bb" style="width: 100.0%; height: 100.0%;"><b>庙底沟遗址</b><br>庙底沟文化命名遗址，以彩陶文化著称</div>`)[0];
+                popup_c4497e79a31c4b592a74508e45ccaded.setContent(html_028a95ddbac59cfd0495ffeedc9c94bb);
+            
+        
+
+        marker_0be64ece1fb13ba9f0a446c25ae50389.bindPopup(popup_c4497e79a31c4b592a74508e45ccaded)
+        ;
+
+        
+    
+    
+            marker_0be64ece1fb13ba9f0a446c25ae50389.bindTooltip(
+                `<div>
+                     庙底沟遗址
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0be64ece1fb13ba9f0a446c25ae50389.setIcon(icon_1c3b149bf2d3e8d5f3f060d3c582a929);
+            
+    
+            var marker_ce324008bb2686c30e5a590725607eac = L.marker(
+                [33.6, 113.9],
+                {
+}
+            ).addTo(map_11152bc0a46008774607ba5339a2900f);
+        
+    
+            var icon_3e703c72c3e5aaa6151408e2cb58e309 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2baa8222badce228ba2ee964b3361a93 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8c5db47af3c42aa8314f5ed7ef851975 = $(`<div id="html_8c5db47af3c42aa8314f5ed7ef851975" style="width: 100.0%; height: 100.0%;"><b>贾湖遗址</b><br>裴李岗文化重要遗址，发现早期文字符号和骨笛</div>`)[0];
+                popup_2baa8222badce228ba2ee964b3361a93.setContent(html_8c5db47af3c42aa8314f5ed7ef851975);
+            
+        
+
+        marker_ce324008bb2686c30e5a590725607eac.bindPopup(popup_2baa8222badce228ba2ee964b3361a93)
+        ;
+
+        
+    
+    
+            marker_ce324008bb2686c30e5a590725607eac.bindTooltip(
+                `<div>
+                     贾湖遗址
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce324008bb2686c30e5a590725607eac.setIcon(icon_3e703c72c3e5aaa6151408e2cb58e309);
+            
+</script>
+</html>
